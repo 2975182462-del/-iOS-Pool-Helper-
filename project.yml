@@ -1,0 +1,35 @@
+name: PoolHelperiOS
+options:
+  bundleIdPrefix: com.poolhelper
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+
+targets:
+  PoolHelperiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: PoolHelperiOS
+        type: group
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.poolhelper.tiantian
+        INFOPLIST_FILE: PoolHelperiOS/Info.plist
+        CODE_SIGN_ENTITLEMENTS: PoolHelperiOS/PoolHelperiOS.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_OBJC_BRIDGING_HEADER: ""
+        ENABLE_BITCODE: "NO"
+    entitlements:
+      path: PoolHelperiOS/PoolHelperiOS.entitlements

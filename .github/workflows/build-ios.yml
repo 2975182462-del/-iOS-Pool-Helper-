@@ -1,0 +1,53 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: ['iOS-Pool-Helper/**']
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install XcodeGen
+      run: brew install xcodegen
+    
+    - name: Generate Xcode Project
+      run: |
+        cd iOS-Pool-Helper
+        xcodegen generate
+    
+    - name: Build IPA (unsigned)
+      run: |
+        cd iOS-Pool-Helper
+        xcodebuild \
+          -project PoolHelperiOS.xcodeproj \
+          -scheme PoolHelperiOS \
+          -sdk iphoneos \
+          -configuration Release \
+          -derivedDataPath build \
+          CODE_SIGN_IDENTITY="" \
+          CODE_SIGNING_REQUIRED=NO \
+          CODE_SIGNING_ALLOWED=NO \
+          ENABLE_BITCODE=NO \
+          ARCHS="arm64" \
+          ONLY_ACTIVE_ARCH=NO \
+          BUILD_DIR=build/output
+        
+    - name: Create IPA
+      run: |
+        cd iOS-Pool-Helper/build/output/Build/Products/Release-iphoneos
+        mkdir -p Payload
+        cp -r PoolHelperiOS.app Payload/
+        zip -r PoolHelperiOS.ipa Payload/
+        mv PoolHelperiOS.ipa ../../../..
+    
+    - name: Upload IPA
+      uses: actions/upload-artifact@v4
+      with:
+        name: PoolHelperiOS-unsigned
+        path: PoolHelperiOS.ipa
